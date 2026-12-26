@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-slate-50 text-ink antialiased;
+  font-family: var(--font-sans);
+}
+
+@layer components {
+  /* Reserve vertical space for every ad unit so late-loading ads never push
+     content and hurt your Cumulative Layout Shift (CLS) score. */
+  .ad-slot {
+    @apply mx-auto my-6 flex w-full max-w-3xl items-center justify-center overflow-hidden;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-ink outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20;
+  }
+}
